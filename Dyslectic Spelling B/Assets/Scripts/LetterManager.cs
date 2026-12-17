@@ -146,8 +146,7 @@ public class LetterManager : MonoBehaviour
             Spelled++;
             if (Spelled == 40)
             {
-                WinUI.SetActive(true);
-                SpeachUI.transform.GetChild(0).gameObject.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text = "You Win with the final word " + word.GetWord();
+                SceneManager.LoadScene(2);
                 UpdateSave();
             }
             else

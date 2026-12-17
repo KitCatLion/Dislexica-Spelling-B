@@ -15,4 +15,5 @@ MonoBehaviour:
   word: CIRCUIT
   wordSound: {fileID: 8300000, guid: f6cc68081aead684eb8eeb1a5dcfbb71, type: 3}
   brokenWord: 4300490052004300550049005400
-  pointOfOrgin: 
+  pointOfOrgin: The complete path of an electric current including usually the source
+    of electric energy.

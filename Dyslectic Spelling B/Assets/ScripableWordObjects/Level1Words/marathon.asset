@@ -15,4 +15,4 @@ MonoBehaviour:
   word: MARATHON
   wordSound: {fileID: 8300000, guid: 7c6deeff199578a4a898b57819a32b8e, type: 3}
   brokenWord: 4d00410052004100540048004f004e00
-  pointOfOrgin: 
+  pointOfOrgin: A race on foot that measures 26.7 miles or 42.2 kilometers long.

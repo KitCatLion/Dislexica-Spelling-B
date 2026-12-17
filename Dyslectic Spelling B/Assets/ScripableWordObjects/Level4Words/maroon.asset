@@ -15,4 +15,4 @@ MonoBehaviour:
   word: MAROON
   wordSound: {fileID: 8300000, guid: f06d1a2700e1bfe44b554a18f2b967d3, type: 3}
   brokenWord: 4d00410052004f004f004e00
-  pointOfOrgin: 
+  pointOfOrgin: A dark red color.

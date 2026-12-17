@@ -15,4 +15,4 @@ MonoBehaviour:
   word: AUCTION
   wordSound: {fileID: 8300000, guid: 203d663d6ac5af34d8468bff6b0e8f3c, type: 3}
   brokenWord: 410055004300540049004f004e00
-  pointOfOrgin: 
+  pointOfOrgin: A sale of property to the highest bidder.

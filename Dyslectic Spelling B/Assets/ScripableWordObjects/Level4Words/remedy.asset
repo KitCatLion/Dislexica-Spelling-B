@@ -15,4 +15,4 @@ MonoBehaviour:
   word: REMEDY
   wordSound: {fileID: 8300000, guid: fc81fc2433fade848b86b9db1021a139, type: 3}
   brokenWord: 520045004d00450044005900
-  pointOfOrgin: 
+  pointOfOrgin: A medicine that relieves or cures a disease.

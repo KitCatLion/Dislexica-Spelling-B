@@ -15,4 +15,5 @@ MonoBehaviour:
   word: TENNIS
   wordSound: {fileID: 8300000, guid: 5deec00035a80b74bb26ebf899b9ed40, type: 3}
   brokenWord: 540045004e004e0049005300
-  pointOfOrgin: 
+  pointOfOrgin: A game that is played with rackets and a light elastic ball by two
+    players or pairs of two on a court divided by a low net.

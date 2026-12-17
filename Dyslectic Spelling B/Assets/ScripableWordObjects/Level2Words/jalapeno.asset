@@ -15,4 +15,5 @@ MonoBehaviour:
   word: JALAPENO
   wordSound: {fileID: 8300000, guid: 65edcfcb8ac0d804e84b326df7d31dab, type: 3}
   brokenWord: 4a0041004c004100500045004e004f00
-  pointOfOrgin: 
+  pointOfOrgin: A small plump dark green chili pepper of Mexico and the southern
+    U.S.A.

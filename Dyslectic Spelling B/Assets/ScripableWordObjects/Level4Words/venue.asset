@@ -15,4 +15,4 @@ MonoBehaviour:
   word: VENUE
   wordSound: {fileID: 0}
   brokenWord: 560045004e0055004500
-  pointOfOrgin: 
+  pointOfOrgin: A place where events of a specific type are held.

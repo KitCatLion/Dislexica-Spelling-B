@@ -15,4 +15,4 @@ MonoBehaviour:
   word: INITIALLY
   wordSound: {fileID: 8300000, guid: cf55d60dc7df359498c7aa2e4da1f640, type: 3}
   brokenWord: 49004e0049005400490041004c004c005900
-  pointOfOrgin: 
+  pointOfOrgin: At the beginning.

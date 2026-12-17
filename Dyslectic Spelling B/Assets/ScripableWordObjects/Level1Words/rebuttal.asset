@@ -15,4 +15,4 @@ MonoBehaviour:
   word: REBUTTAL
   wordSound: {fileID: 8300000, guid: 356ca8ef5fd47ee4e9ec320648aa693d, type: 3}
   brokenWord: 52004500420055005400540041004c00
-  pointOfOrgin: 
+  pointOfOrgin: Argument or proof that rebuts.
