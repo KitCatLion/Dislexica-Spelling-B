@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public class AchievmentsTest : MonoBehaviour
+public class  Achievments : MonoBehaviour
 {
-    public string id;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,24 +14,17 @@ public class AchievmentsTest : MonoBehaviour
             Debug.LogException(e);
         }
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-    public void IsthisAchievementUnlocked()
+    public bool IsthisAchievementUnlocked(string id)
     {
         var ach = new Steamworks.Data.Achievement(id);
-        Debug.Log($"Achievement {id} status: " + ach.State);
+        return ach.State;
     }
-    public void UnlockAchievement()
+    public void UnlockAchievement(string id)
     {
         var ach = new Steamworks.Data.Achievement(id);
         ach.Trigger(true);
-        Debug.Log($"Achievement {id} status: " + ach.State);
     }
-    public void ClearAchievement()
+    public void ClearAchievement(string id)
     {
         var ach = new Steamworks.Data.Achievement(id);
         ach.Clear();

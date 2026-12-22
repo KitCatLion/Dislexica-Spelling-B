@@ -45,7 +45,6 @@ public class LetterManager : MonoBehaviour
     public static bool choosen;
     public static bool UI;
     public static bool sab = false;
-    private bool tutoral = true;
     private string filePath = Application.dataPath + "\\MainSave.txt";
     private string[] saveLines;
     private int finished;
@@ -55,6 +54,7 @@ public class LetterManager : MonoBehaviour
     private int tutoralD;
     private int startTutA;
     private int startTutB;
+    private Achievments achive = new Achievments();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -157,22 +157,33 @@ public class LetterManager : MonoBehaviour
                 BDefine();
                 if (Spelled == 1)
                 {
-                    startTutA = 0;
-                    startTutB = 0;
-                    tutoralA = 0;
+                    if (achive.IsthisAchievementUnlocked("WordOne") == false)
+                    {
+                        achive.UnlockAchievement("WordOne");
+                    }
                 }
                 else if (Spelled == 11)
                 {
-                    tutoralB = 0;
+                    if (achive.IsthisAchievementUnlocked("WordEleven") == false)
+                    {
+                        achive.UnlockAchievement("WordEleven");
+                    }
                     ButtonCode.speed = 70f;
                 }
                 else if (Spelled == 21)
                 {
-                    tutoralC = 0;
+                    if (achive.IsthisAchievementUnlocked("WordTwoOne") == false)
+                    {
+                        achive.UnlockAchievement("WordTwoOne");
+                    }
                     ButtonCode.speed = 90f;
                 }
                 else if (Spelled == 31)
                 {
+                    if (achive.IsthisAchievementUnlocked("WordThreeOne") == false)
+                    {
+                        achive.UnlockAchievement("WordThreeOne");
+                    }
                     tutoralD = 0;
                     ButtonCode.speed = 100f;
                 }
