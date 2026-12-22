@@ -1,3 +1,5 @@
+using Steamworks;
+using System;
 using UnityEngine;
 
 public class  Achievments : MonoBehaviour
@@ -24,10 +26,12 @@ public class  Achievments : MonoBehaviour
         var ach = new Steamworks.Data.Achievement(id);
         ach.Trigger(true);
     }
-    public void ClearAchievement(string id)
+    public void ClearAchievementAlphaTest()
     {
-        var ach = new Steamworks.Data.Achievement(id);
-        ach.Clear();
-        Debug.Log($"Achievement {id} status: " + ach.State);
+        foreach (var a in SteamUserStats.Achievements)
+        {
+            Console.WriteLine($"{a.Name} ({a.State})");
+            a.Clear();
+        }
     }
 }

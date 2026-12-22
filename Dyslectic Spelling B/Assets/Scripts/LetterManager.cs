@@ -45,9 +45,6 @@ public class LetterManager : MonoBehaviour
     public static bool choosen;
     public static bool UI;
     public static bool sab = false;
-    private string filePath = Application.dataPath + "\\MainSave.txt";
-    private string[] saveLines;
-    private int finished;
     private int tutoralA;
     private int tutoralB;
     private int tutoralC;
@@ -67,7 +64,6 @@ public class LetterManager : MonoBehaviour
         ResetSlots();
         TimerUI.text = Timer.ToString();
         ChooseWord();
-        ReadSave();
     }
 
     // Update is called once per frame
@@ -99,6 +95,7 @@ public class LetterManager : MonoBehaviour
                 Check();
             }
         }
+        TutorialSab();
     }
     //Choose word for spelling
     private void ChooseWord()
@@ -147,7 +144,14 @@ public class LetterManager : MonoBehaviour
             if (Spelled == 40)
             {
                 SceneManager.LoadScene(2);
-                UpdateSave();
+                if (achive.IsthisAchievementUnlocked("Winner") == false)
+                {
+                    achive.UnlockAchievement("Winner");
+                }
+                else if (achive.IsthisAchievementUnlocked("Winner") == true || achive.IsthisAchievementUnlocked("WinnerSqr") == false)
+                {
+                    achive.UnlockAchievement("WinnerSqr");
+                }
             }
             else
             {
@@ -197,7 +201,20 @@ public class LetterManager : MonoBehaviour
             usedWords.Clear();
             combine = "";
             ButtonCode.speed = 55f;
-            UpdateSave();
+            if (Spelled == 0)
+            {
+                if (achive.IsthisAchievementUnlocked("WordZero") == false)
+                {
+                    achive.UnlockAchievement("WordZero");
+                }
+            }
+            else if (Spelled == 39)
+            {
+                if (achive.IsthisAchievementUnlocked("WordThreeNine") == false)
+                {
+                    achive.UnlockAchievement("WordThreeNine");
+                }
+            }
         }
     }
     //Go to Spelling
@@ -308,7 +325,6 @@ public class LetterManager : MonoBehaviour
         {
             if (chance == 2 || chance == 3 || chance == 4)
             {
-                TutorialSab(tutoralA);
                 switch (slot.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().text)
                 {
                     case "W":
@@ -376,7 +392,6 @@ public class LetterManager : MonoBehaviour
             {
                 slot.transform.GetChild(1).gameObject.GetComponent<SlotCode>().floatLetters();
                 slot.transform.GetChild(0).gameObject.GetComponent<Animator>().Play("BadBlink");
-                TutorialSab(tutoralB);
             }
         }
         else if (Spelled > 30 && Spelled <= 40)
@@ -385,7 +400,6 @@ public class LetterManager : MonoBehaviour
             {
                 slot.transform.GetChild(1).gameObject.GetComponent<SlotCode>().dispearLetters();
                 slot.transform.GetChild(0).gameObject.GetComponent<Animator>().Play("BadBlink");
-                TutorialSab(tutoralD);
             }
         }
     }
@@ -505,34 +519,6 @@ public class LetterManager : MonoBehaviour
         }
     }
     #region Tutorial
-    private void ReadSave()
-    {
-        if (File.Exists(filePath))
-        {
-            saveLines = File.ReadAllLines(filePath);
-            finished = Convert.ToInt32(saveLines[0]);
-            tutoralA = Convert.ToInt32(saveLines[1]);
-            tutoralB = Convert.ToInt32(saveLines[2]);
-            tutoralC = Convert.ToInt32(saveLines[3]);
-            tutoralD = Convert.ToInt32(saveLines[4]);
-            startTutA = Convert.ToInt32(saveLines[5]);
-            startTutB = Convert.ToInt32(saveLines[6]);
-        }
-    }
-    private void UpdateSave()
-    {
-        if (File.Exists(filePath))
-        {
-            saveLines[0] = (finished).ToString();
-            saveLines[1] = (tutoralA).ToString();
-            saveLines[2] = (tutoralB).ToString();
-            saveLines[3] = (tutoralC).ToString();
-            saveLines[4] = (tutoralD).ToString();
-            saveLines[5] = (startTutA).ToString();
-            saveLines[6] = (startTutB).ToString();
-            File.WriteAllLines(filePath, saveLines);
-        }
-    }
     private void Tutorial(int play)
     {
         if (play == 1 && Spelled == 0 && startTutA == 0)
@@ -549,31 +535,27 @@ public class LetterManager : MonoBehaviour
             CheckTtext.SetActive(false);
         }
     }
-    private void TutorialSab(int play)
+    private void TutorialSab()
     {
-        if (play == 1 && Spelled == 0)
+        if (achive.IsthisAchievementUnlocked("WordOne") == false)
         {
             SlotTtext.SetActive(true);
             SlotTtext.GetComponent<TextMeshProUGUI>().text = "Watch out for flipped letters. Drag the flipped letter out of the cloud!";
-            startTutA = 0;
         }
-        else if (play == 1 && Spelled == 10)
+        else if (achive.IsthisAchievementUnlocked("WordEleven") == true && achive.IsthisAchievementUnlocked("WordTwoOne") == false)
         {
             SlotTtext.SetActive(true);
             SlotTtext.GetComponent<TextMeshProUGUI>().text = "Watch out for floating letters. Drag the floating letter back down!";
-            tutoralB = 0;
         }
-        else if (play == 1 && Spelled == 20)
+        else if (achive.IsthisAchievementUnlocked("WordTwoOne") == true && achive.IsthisAchievementUnlocked("WordThreeOne") == false)
         {
             CloudTtext.SetActive(true);
             CloudTtext.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text = "Some letter will not be fully clear when in their clouds. So be careful with what letter you pick!";
-            tutoralC = 0;
         }
-        else if (play == 1 && Spelled == 30)
+        else if (achive.IsthisAchievementUnlocked("WordThreeOne") == true && achive.IsthisAchievementUnlocked("Winner") == false)
         {
             SlotTtext.SetActive(true);
             SlotTtext.GetComponent<TextMeshProUGUI>().text = "Be on the look out for diseparing letters! Nothing can stop them!";
-            tutoralD = 0;
         }
         else
         {
