@@ -4,14 +4,13 @@ using UnityEngine;
 
 public class  Achievments : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void StartAPI()
     {
         try
         {
             Steamworks.SteamClient.Init(5039390);
         }
-        catch (System.Exception e) 
+        catch (System.Exception e)
         {
             Debug.LogException(e);
         }
@@ -33,5 +32,9 @@ public class  Achievments : MonoBehaviour
             Console.WriteLine($"{a.Name} ({a.State})");
             a.Clear();
         }
+    }
+    public void CloseAPI()
+    {
+        SteamClient.Shutdown();
     }
 }

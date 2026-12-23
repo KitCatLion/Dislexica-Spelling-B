@@ -8,9 +8,11 @@ public class MainMenu : MonoBehaviour
     public GameObject settinggp;
     public GameObject creditgp;
     private AudioMixer mainAudio;
+    Achievments achive = new Achievments();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        achive.StartAPI();
         titlegp.SetActive(true);
         settinggp.SetActive(false);
     }
@@ -64,6 +66,7 @@ public class MainMenu : MonoBehaviour
     //quit game
     public void QuitMenu()
     {
+        achive.CloseAPI();
         Application.Quit();
     }
 }
